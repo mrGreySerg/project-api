@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="insert-student-table-with-sql-2025-09-12-10-00" author="serg.grey">
+        <sql>
+            Insert Into students (surname, university_groups_id)
+            select 'Sidorov', group_id
+            from university_groups
+            where group_number = 'A-100'
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

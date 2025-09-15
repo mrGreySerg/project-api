@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+          http://www.liquibase.org/xml/ns/dbchangelog
+          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="insert-student-table-2025-09-12-08-00" author="serg.grey">
+        <insert tableName="students">
+            <column name="surname" value="Ivanov"/>
+            <column name="university_groups_id" valueNumeric="1"/>
+        </insert>
+        <insert tableName="students">
+            <column name="surname" value="Petrov"/>
+            <column name="university_groups_id" valueNumeric="2"/>
+        </insert>
+        <rollback>
+            <sql>
+                DELETE FROM students
+                WHERE (surname = 'Ivanov' AND university_groups_id = 1)
+                OR (surname = 'Petrov' AND university_groups_id = 2);
+            </sql>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>
+
