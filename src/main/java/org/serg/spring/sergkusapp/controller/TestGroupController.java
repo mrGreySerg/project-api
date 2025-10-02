@@ -7,12 +7,12 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "/test")
-public class GroupController {
+public class TestGroupController {
 
 
     @GetMapping(path = "/groups")
     public UniversityGroup getGroup(
-            @RequestParam int id,
+            @RequestParam Long id,
             @RequestParam(required = false, defaultValue = "Unname") String name) {
         System.out.printf("groupId: %d, groupName: %s",
                 id, name);
@@ -24,11 +24,11 @@ public class GroupController {
 
     @GetMapping(path = "/student/{id}/{name}")
     public Student getStudent(
-            @PathVariable int id,
+            @PathVariable Long id,
             @PathVariable String name) {
         System.out.println("Path variable is " + id + ". Name is " + name);
         UniversityGroup group = new UniversityGroup();
-        group.setGroupId(1);
+        group.setGroupId(1L);
         group.setGroupNumber("A-1");
 
         Student student = new Student();
@@ -41,7 +41,7 @@ public class GroupController {
 
     @GetMapping(path = "/{id}")
     public UniversityGroup getAnotherGroup(
-            @PathVariable int id,
+            @PathVariable Long id,
             @RequestParam String name) {
         System.out.printf("group id: %d, name: %s",
                 id, name);

@@ -9,7 +9,7 @@
     <changeSet id="create-university-groups-table-2025-09-11-10-00"
                author="serg.grey">
         <createTable tableName="university_groups">
-            <column name="group_id" type="int" autoIncrement="true">
+            <column name="group_id" type="bigint" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="group_number" type="varchar(50)">
